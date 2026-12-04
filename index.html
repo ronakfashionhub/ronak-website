@@ -40,6 +40,11 @@
   .btn.gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--brown3);font-weight:600}
   .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff;font-weight:600}
   .btn.ghost{background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(3px)}
+  .enqForm{max-width:560px;margin:0 auto;background:var(--paper);border:1px solid #e6d5ab;border-radius:16px;padding:26px 22px;box-shadow:0 10px 26px rgba(90,58,26,.12);text-align:left}
+  .enqForm label{display:block;font-size:13px;letter-spacing:1px;color:var(--brown);font-weight:600;margin:14px 0 6px}
+  .enqForm input,.enqForm select,.enqForm textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #d9c48d;border-radius:10px;font-size:16px;background:#fffdf6;color:#3a2a12;font-family:inherit}
+  .enqForm button{width:100%;margin-top:20px;cursor:pointer;border-radius:999px}
+  .enqMsg{text-align:center;margin-top:14px;font-size:15px;color:var(--brown);min-height:20px}
   .scrollHint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--gold2);font-size:12px;letter-spacing:3px;z-index:3;animation:bob 2.2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 
@@ -134,6 +139,7 @@
       <a class="btn gold" href="tel:+919376233650">📞 Call the Shop</a>
       <a class="btn wa" href="https://wa.me/919376233650?text=Hello%20Ronak%20Fashion%20Hub%2C%20I%20want%20to%20enquire." target="_blank" rel="noopener">💬 WhatsApp Us</a>
       <a class="btn ghost" href="#visit">📍 Visit Us</a>
+      <a class="btn ghost" href="https://ronakfashionhub.github.io/ronak-software/" target="_blank" rel="noopener">🔐 Staff Login</a>
     </div>
   </div>
   <div class="scrollHint">SCROLL ↓</div>
@@ -236,6 +242,22 @@
   </div>
 </section>
 
+<!-- ================= ENQUIRY ================= -->
+<section class="wrap" id="enquire">
+  <div class="kicker rv">Online Enquiry</div>
+  <h2 class="rv">SEND AN ENQUIRY</h2><div class="rule rv"></div>
+  <p class="rv" style="text-align:center;color:var(--mut);max-width:560px;margin:0 auto 18px">Tell us what you are looking for — your enquiry goes straight to the shop, and we will call you back.</p>
+  <form class="enqForm rv" id="enqForm">
+    <label>Your name</label><input id="eq_name" autocomplete="name" placeholder="e.g. Ramesh Patel">
+    <label>Mobile number</label><input id="eq_phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+    <label>I want to enquire about</label>
+    <select id="eq_item"><option>Suit / Blazer</option><option>Sherwani</option><option>Kurta / Nehru Jacket</option><option>Indo-Western</option><option>Formal Shirt</option><option>Trousers</option><option>Fabric only</option><option>Stitching (my own fabric)</option><option>Other</option></select>
+    <label>Message (optional)</label><textarea id="eq_msg" rows="3" placeholder="Occasion, date needed, anything else…"></textarea>
+    <button class="btn gold" type="submit" id="eq_btn">Send Enquiry</button>
+    <p class="enqMsg" id="eq_out"></p>
+  </form>
+</section>
+
 <!-- ================= VISIT ================= -->
 <section class="wrap" id="visit">
   <div class="kicker rv">Find Us</div>
@@ -267,6 +289,7 @@
 <footer>
   <div class="name">RONAK FASHION HUB</div>
   <p>Suiting • Shirting • Ethnicwear • Tailoring<br>Opp. Gayatri Temple, Ganesh Cinema Road, Dakor – 388225</p>
+  <p style="margin-top:10px"><a class="u" href="https://ronakfashionhub.github.io/ronak-software/" target="_blank" rel="noopener">🔐 Staff Login</a></p>
 </footer>
 
 <div class="callbar">
@@ -420,6 +443,26 @@
     if (y < window.innerHeight) heroIn.style.transform = "translateY(" + (y*.22) + "px)";
   }, {passive:true});
 })();
+</script>
+<script>
+document.getElementById("enqForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = document.getElementById("eq_name").value.trim();
+  var phone = document.getElementById("eq_phone").value.trim();
+  var item = document.getElementById("eq_item").value;
+  var msg = document.getElementById("eq_msg").value.trim();
+  var out = document.getElementById("eq_out");
+  if (!name || phone.replace(/\D/g, "").length < 10) { out.textContent = "Please add your name and a valid mobile number."; return; }
+  var btn = document.getElementById("eq_btn"); btn.disabled = true; btn.textContent = "Sending…";
+  fetch("https://script.google.com/macros/s/AKfycbxddbW9qTX4roVTNIBIA3Zt5rxWVizavewkzgm7eo-m1ZsGJ6ymocVL32QcOYF5o3pw/exec?action=enquiry&key=enq-8e8ab7ade277ff59", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: name, phone: phone, item: item, message: msg }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j && j.ok) { out.textContent = "✅ Thank you — your enquiry has reached the shop. We will call you back."; document.getElementById("enqForm").reset(); }
+      else { throw new Error("bad reply"); }
+    })
+    .catch(function(){ out.innerHTML = "Could not send just now — please <a class=\"u\" href=\"https://wa.me/919376233650\" target=\"_blank\" rel=\"noopener\">WhatsApp us</a> instead."; })
+    .finally(function(){ btn.disabled = false; btn.textContent = "Send Enquiry"; });
+});
 </script>
 </body>
 </html>
