@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronak Fashion Hub — Suits, Sherwani, Fabrics & Custom Tailoring in Dakor</title>
+<meta name="description" content="Ronak Fashion Hub, Dakor — suits, blazers, sherwanis, kurtas and premium fabrics, tailored to your measurements. Suiting • Shirting • Ethnicwear • Tailoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#5a3a1a; --brown2:#3d2712; --brown3:#241605;
+    --gold:#c9a227; --gold2:#e8cf7a; --gold3:#8a6d1c;
+    --cream:#faf3e3; --paper:#fffdf6; --ink:#2b1d0e; --mut:#7a6a52;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Cinzel',Georgia,serif}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  section{padding:58px 0 10px}
+  .kicker{text-align:center;letter-spacing:5px;font-size:12px;color:var(--gold3);text-transform:uppercase}
+  h2{text-align:center;font-size:clamp(24px,4.6vw,36px);color:var(--brown);letter-spacing:2px;margin-top:8px}
+  .rule{width:64px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 30px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#6d4a22 0%,var(--brown) 42%,var(--brown3) 100%);overflow:hidden}
+  #heroCloth{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .heroShade{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 44%,rgba(36,22,5,.18) 0%,rgba(36,22,5,.55) 78%,rgba(36,22,5,.78) 100%);pointer-events:none}
+  .heroIn{position:relative;z-index:3;padding:90px 18px 70px;will-change:transform}
+  .hero .over{letter-spacing:6px;font-size:clamp(11px,2.4vw,14px);color:var(--gold2);text-transform:uppercase}
+  .hero h1{font-size:clamp(40px,9vw,84px);font-weight:900;letter-spacing:4px;color:#fff;line-height:1.04;margin:16px 0 4px;text-shadow:0 6px 34px rgba(0,0,0,.5)}
+  .hero h1 .g{background:linear-gradient(100deg,#f3dfa0,var(--gold) 45%,#f7ecc0 70%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .cats{letter-spacing:5px;font-size:clamp(11px,2.6vw,16px);color:#f0e3c2;text-transform:uppercase;margin-top:12px}
+  .hero .tagline{font-style:italic;font-weight:300;font-size:clamp(15px,3vw,20px);color:#e9dcc0;margin-top:16px}
+  .ctaRow{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-size:16px;letter-spacing:1px;border:1.5px solid var(--gold);transition:transform .25s,box-shadow .25s;font-weight:500}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.35)}
+  .btn.gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--brown3);font-weight:600}
+  .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff;font-weight:600}
+  .btn.ghost{background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(3px)}
+  .scrollHint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--gold2);font-size:12px;letter-spacing:3px;z-index:3;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- 3D TILT CARDS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px;perspective:1100px}
+  .tilt{position:relative;background:var(--paper);border:1px solid #e6d5ab;border-radius:14px;padding:28px 20px 24px;text-align:center;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;overflow:hidden;box-shadow:0 4px 14px rgba(90,58,26,.10)}
+  .tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(232,207,122,.38),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .tilt:hover::after{opacity:1}
+  .tilt .ic{font-size:40px;transform:translateZ(38px)}
+  .tilt h3{margin:12px 0 8px;color:var(--brown);font-size:19px;letter-spacing:1px;transform:translateZ(30px)}
+  .tilt p{color:var(--mut);font-size:15px;line-height:1.55;transform:translateZ(22px)}
+  .tilt .go{display:inline-block;margin-top:14px;color:var(--gold3);font-weight:600;letter-spacing:1px;font-size:14px;transform:translateZ(26px)}
+  .tilt.dark{background:linear-gradient(160deg,var(--brown),var(--brown3));border-color:var(--gold3)}
+  .tilt.dark h3{color:var(--gold2)} .tilt.dark p{color:#d9c9a3} .tilt.dark .go{color:var(--gold2)}
+
+  /* ---------- FABRIC LAB ---------- */
+  .fabLab{background:linear-gradient(180deg,var(--brown3),var(--brown2));border-radius:20px;padding:30px 20px 26px;color:var(--cream);box-shadow:0 24px 50px rgba(36,22,5,.35)}
+  .fabLab h3{text-align:center;color:var(--gold2);letter-spacing:2px;font-size:clamp(19px,3.6vw,25px)}
+  .fabLab .hint{text-align:center;color:#cdbd97;font-size:14.5px;margin-top:8px;font-weight:300}
+  #fabCanvas{width:100%;height:340px;display:block;border-radius:14px;margin-top:18px;background:radial-gradient(90% 100% at 50% 0%,#54350f, #241605)}
+  .fabBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .fabBtn{cursor:pointer;border:1.5px solid var(--gold3);background:rgba(255,255,255,.05);color:#f0e3c2;padding:10px 18px;border-radius:999px;font-family:inherit;font-size:15px;letter-spacing:.5px;transition:.25s}
+  .fabBtn:hover{border-color:var(--gold2);transform:translateY(-2px)}
+  .fabBtn.on{background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--brown3);font-weight:600;border-color:var(--gold)}
+  .fabName{text-align:center;margin-top:14px;font-family:'Cinzel',serif;letter-spacing:2px;color:#fff;font-size:17px;min-height:22px}
+  .fabNote{text-align:center;color:#cdbd97;font-size:14px;margin-top:4px;font-weight:300}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+  .step{background:var(--brown);color:var(--cream);border-radius:14px;padding:26px 20px;text-align:center;box-shadow:0 10px 24px rgba(90,58,26,.22)}
+  .step .n{display:inline-block;width:40px;height:40px;line-height:40px;border-radius:50%;background:linear-gradient(120deg,var(--gold2),var(--gold));color:var(--brown3);font-weight:700;font-size:18px;margin-bottom:12px;font-family:'Cinzel',serif}
+  .step h3{color:var(--gold2);margin-bottom:8px;font-size:17px;letter-spacing:1px}
+  .step p{font-size:14.5px;line-height:1.6;color:#eadfc6;font-weight:300}
+
+  .craft{background:var(--paper);border:1px solid #e6d5ab;border-radius:16px;padding:30px 24px;box-shadow:0 4px 14px rgba(90,58,26,.08)}
+  .craft ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 26px}
+  .craft li{font-size:16px;color:#4c3d28;line-height:1.5;padding-left:28px;position:relative}
+  .craft li::before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+  .craft li b{color:var(--brown)}
+
+  .visit{background:var(--paper);border:1px solid #e6d5ab;border-radius:16px;padding:30px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;box-shadow:0 4px 14px rgba(90,58,26,.08)}
+  .visit h3{color:var(--brown);margin-bottom:10px;font-size:18px;letter-spacing:1px}
+  .visit p,.visit li{color:#4c3d28;font-size:15.5px;line-height:1.65}
+  .visit ul{list-style:none}
+  .visit .big{font-size:19px;color:var(--brown);font-weight:600;font-family:'Cinzel',serif}
+  .closed{color:#a33;font-weight:600}
+  .visit a.u{color:var(--brown);font-weight:600;text-decoration:underline}
+
+  footer{margin-top:56px;background:var(--brown3);color:#d9c9a3;text-align:center;padding:34px 16px 90px;border-top:4px solid var(--gold)}
+  footer .name{color:#fff;letter-spacing:3px;font-size:20px;font-family:'Cinzel',serif}
+  footer p{font-size:14px;margin-top:8px;line-height:1.65;font-weight:300}
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(36,22,5,.96);display:flex;gap:10px;padding:10px 12px;justify-content:center;border-top:2.5px solid var(--gold);backdrop-filter:blur(4px)}
+  .callbar a{flex:1;max-width:320px;text-align:center;padding:12px;border-radius:10px;font-size:16px}
+  @media(min-width:820px){.callbar{display:none} footer{padding-bottom:34px}}
+
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="heroCloth"></canvas>
+  <div class="heroShade"></div>
+  <div class="heroIn" id="heroIn">
+    <div class="over">Dakor &nbsp;•&nbsp; Premium Menswear &amp; Tailoring</div>
+    <h1>RONAK<br><span class="g">FASHION HUB</span></h1>
+    <div class="cats">Suiting &nbsp;•&nbsp; Shirting &nbsp;•&nbsp; Ethnicwear &nbsp;•&nbsp; Tailoring</div>
+    <p class="tagline">Cloth that carries weight. Stitching that fits only you.</p>
+    <div class="ctaRow">
+      <a class="btn gold" href="tel:+919376233650">📞 Call the Shop</a>
+      <a class="btn wa" href="https://wa.me/919376233650?text=Hello%20Ronak%20Fashion%20Hub%2C%20I%20want%20to%20enquire." target="_blank" rel="noopener">💬 WhatsApp Us</a>
+      <a class="btn ghost" href="#visit">📍 Visit Us</a>
+    </div>
+  </div>
+  <div class="scrollHint">SCROLL ↓</div>
+</header>
+
+<!-- ================= OCCASIONS ================= -->
+<section class="wrap">
+  <div class="kicker rv">Start With The Moment</div>
+  <h2 class="rv">SHOP BY OCCASION</h2><div class="rule rv"></div>
+  <div class="grid">
+    <div class="tilt dark rv"><div class="ic">💍</div><h3>Wedding</h3><p>Sherwanis, Jodhpuri suits and Indo-Westerns that make the groom — and his family — look royal.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Wedding%20wear." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">💼</div><h3>Office &amp; Business</h3><p>Sharp suits, blazers, formal shirts and trousers — measured once, fitted forever.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Office%20%2F%20formal%20wear." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt dark rv"><div class="ic">🪔</div><h3>Festive</h3><p>Kurta sets, Nehru jackets and ethnic styles for Diwali, Navratri and every celebration.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Festive%20wear." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">👕</div><h3>Everyday</h3><p>Casual shirts, linen, and daily wear — plus stitching on your own fabric.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20everyday%20wear%20%2F%20stitching." target="_blank" rel="noopener">Enquire →</a></div>
+  </div>
+</section>
+
+<!-- ================= COLLECTIONS ================= -->
+<section class="wrap">
+  <div class="kicker rv">The Collection</div>
+  <h2 class="rv">SUITING • ETHNIC • EVERYTHING</h2><div class="rule rv"></div>
+  <div class="grid">
+    <div class="tilt rv"><div class="ic">🤵</div><h3>Suits &amp; Blazers</h3><p>Two and three-piece suits, blazers and Jodhpuri bandhgalas, cut to your frame.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Suits%20%26%20Blazers." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">👔</div><h3>Formal Shirts</h3><p>Cotton and linen shirts with your collar, cuff and fit — never off-the-rack guesswork.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Formal%20Shirts." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">👖</div><h3>Trousers</h3><p>Formal and casual trousers with the exact waist, length and fall you like.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Trousers." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">👑</div><h3>Sherwani</h3><p>Regal sherwanis with rich brocade and fine work — the groom's centrepiece.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Sherwani." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">🧥</div><h3>Kurta &amp; Nehru Jackets</h3><p>Kurta-pajama, pathani and kurta-jacket sets, with Nehru jackets to layer on top.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Kurta%20%26%20Nehru%20Jackets." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">✨</div><h3>Indo-Western</h3><p>Where tradition meets the modern cut — for receptions, sangeets and evenings.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Indo-Western%20wear." target="_blank" rel="noopener">Enquire →</a></div>
+  </div>
+</section>
+
+<!-- ================= FABRIC LAB ================= -->
+<section class="wrap">
+  <div class="kicker rv">Touch The Cloth</div>
+  <h2 class="rv">THE FABRIC LIBRARY</h2><div class="rule rv"></div>
+  <div class="fabLab rv">
+    <h3>SEE THE FABRIC MOVE</h3>
+    <p class="hint">Tap a fabric — the cloth below changes. In the shop, you can feel every one of these by hand.</p>
+    <canvas id="fabCanvas"></canvas>
+    <div class="fabBtns" id="fabBtns"></div>
+    <div class="fabName" id="fabName"></div>
+    <div class="fabNote" id="fabNote"></div>
+  </div>
+</section>
+
+<!-- ================= DESIGN YOURS ================= -->
+<section class="wrap">
+  <div class="kicker rv">Made To Measure</div>
+  <h2 class="rv">DESIGN YOURS</h2><div class="rule rv"></div>
+  <div class="steps">
+    <div class="step rv"><span class="n">1</span><h3>CHOOSE FABRIC</h3><p>Pick from our racks — wool, linen, velvet, brocade and more — or bring your own cloth.</p></div>
+    <div class="step rv"><span class="n">2</span><h3>CHOOSE DETAILS</h3><p>Collar, buttons, lapel, fit and style — your garment, your decisions.</p></div>
+    <div class="step rv"><span class="n">3</span><h3>MEASURED ONCE</h3><p>We take your measurements and keep them saved — reorder your perfect fit any time.</p></div>
+    <div class="step rv"><span class="n">4</span><h3>DELIVERED ON DATE</h3><p>Stitched by our masters and ready on the delivery date promised to you.</p></div>
+  </div>
+</section>
+
+<!-- ================= CRAFT ================= -->
+<section class="wrap">
+  <div class="kicker rv">Why Ronak</div>
+  <h2 class="rv">THE CRAFT</h2><div class="rule rv"></div>
+  <div class="craft rv">
+    <ul>
+      <li><b>Your measurements, saved forever</b> — give them once; every future order fits from day one.</li>
+      <li><b>One bill, full record</b> — fabric, style and measurements noted against your name, every time.</li>
+      <li><b>Fabric + stitching under one roof</b> — choose cloth in-store and get it stitched by the same house.</li>
+      <li><b>Your cloth is welcome too</b> — bring any fabric; we stitch it with the same care.</li>
+      <li><b>Delivery on the promised date</b> — wedding dates don't move, and neither do we.</li>
+      <li><b>A family shop in Dakor</b> — walk in, sit down, and decide over a conversation, not a cart.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="wrap" id="visit">
+  <div class="kicker rv">Find Us</div>
+  <h2 class="rv">VISIT THE SHOP</h2><div class="rule rv"></div>
+  <div class="visit rv">
+    <div>
+      <h3>📍 ADDRESS</h3>
+      <p class="big">Ronak Fashion Hub</p>
+      <p>Opp. Gayatri Temple, Nr. Kabir Nivas,<br>Ganesh Cinema Road,<br>Dakor – 388225 (Gujarat)</p>
+      <p style="margin-top:10px"><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=Ronak+Fashion+Hub+Ganesh+Cinema+Road+Dakor+388225" target="_blank" rel="noopener">Get directions →</a></p>
+    </div>
+    <div>
+      <h3>🕘 TIMINGS</h3>
+      <ul>
+        <li>Morning: <b>9:00 AM – 1:00 PM</b></li>
+        <li>Evening: <b>3:00 PM – 8:00 PM</b></li>
+        <li class="closed">Monday: Closed</li>
+      </ul>
+    </div>
+    <div>
+      <h3>📞 CONTACT</h3>
+      <p><a class="u" href="tel:+919376233650">93762 33650</a></p>
+      <p><a class="u" href="tel:+919033875867">90338 75867</a></p>
+      <p style="margin-top:8px">Call for orders, prices and delivery dates.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="name">RONAK FASHION HUB</div>
+  <p>Suiting • Shirting • Ethnicwear • Tailoring<br>Opp. Gayatri Temple, Ganesh Cinema Road, Dakor – 388225</p>
+</footer>
+
+<div class="callbar">
+  <a class="btn gold" href="tel:+919376233650">📞 Call</a>
+  <a class="btn wa" href="https://wa.me/919376233650?text=Hello%20Ronak%20Fashion%20Hub%2C%20I%20want%20to%20enquire." target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- fabric textures (drawn, no photos needed) ---------- */
+  function weave(ctx,S,base){
+    ctx.fillStyle=base; ctx.fillRect(0,0,S,S);
+    ctx.globalAlpha=.05; ctx.fillStyle="#000";
+    for(var y=0;y<S;y+=3) ctx.fillRect(0,y,S,1);
+    ctx.globalAlpha=.04; ctx.fillStyle="#fff";
+    for(var x=0;x<S;x+=3) ctx.fillRect(x,0,1,S);
+    ctx.globalAlpha=1;
+  }
+  function texPlain(base){ var c=document.createElement("canvas"); c.width=c.height=256; weave(c.getContext("2d"),256,base); return c; }
+  function texChecks(base,line){ var c=document.createElement("canvas"); c.width=c.height=256; var x=c.getContext("2d"); weave(x,256,base);
+    x.strokeStyle=line; x.globalAlpha=.55; x.lineWidth=5;
+    for(var i=32;i<256;i+=64){ x.beginPath(); x.moveTo(i,0); x.lineTo(i,256); x.stroke(); x.beginPath(); x.moveTo(0,i); x.lineTo(256,i); x.stroke(); }
+    x.globalAlpha=.25; x.lineWidth=1.6;
+    for(var j=44;j<256;j+=64){ x.beginPath(); x.moveTo(j,0); x.lineTo(j,256); x.stroke(); x.beginPath(); x.moveTo(0,j); x.lineTo(256,j); x.stroke(); }
+    x.globalAlpha=1; return c; }
+  function texStripes(base,band){ var c=document.createElement("canvas"); c.width=c.height=256; var x=c.getContext("2d"); weave(x,256,base);
+    x.fillStyle=band; x.globalAlpha=.5;
+    for(var i=0;i<256;i+=64){ x.fillRect(i,0,7,256); x.fillRect(i+13,0,2.5,256); }
+    x.globalAlpha=1; return c; }
+  function texBrocade(base,gold){ var c=document.createElement("canvas"); c.width=c.height=256; var x=c.getContext("2d"); weave(x,256,base);
+    x.strokeStyle=gold; x.fillStyle=gold; x.globalAlpha=.8; x.lineWidth=2;
+    function motif(cx,cy,r){ x.beginPath(); x.moveTo(cx,cy-r); x.quadraticCurveTo(cx+r,cy,cx,cy+r); x.quadraticCurveTo(cx-r,cy,cx,cy-r); x.stroke();
+      x.beginPath(); x.arc(cx,cy,r*.3,0,Math.PI*2); x.fill();
+      x.beginPath(); x.arc(cx,cy-r*1.5,2.2,0,Math.PI*2); x.fill(); x.beginPath(); x.arc(cx,cy+r*1.5,2.2,0,Math.PI*2); x.fill();
+      x.beginPath(); x.arc(cx-r*1.5,cy,2.2,0,Math.PI*2); x.fill(); x.beginPath(); x.arc(cx+r*1.5,cy,2.2,0,Math.PI*2); x.fill(); }
+    for(var a=0;a<4;a++) for(var b=0;b<4;b++){ motif(32+a*64,32+b*64,15); if(a<3&&b<3) motif(64+a*64,64+b*64,10); }
+    x.globalAlpha=1; return c; }
+  function texVelvet(base){ var c=document.createElement("canvas"); c.width=c.height=256; var x=c.getContext("2d"); weave(x,256,base);
+    var g=x.createRadialGradient(90,80,10,128,128,210); g.addColorStop(0,"rgba(255,235,200,.28)"); g.addColorStop(.55,"rgba(255,235,200,0)"); g.addColorStop(1,"rgba(0,0,0,.30)");
+    x.fillStyle=g; x.fillRect(0,0,256,256); return c; }
+
+  /* ---------- 3D cloth (Three.js) ---------- */
+  function makeCloth(canvas, w, h, seg){
+    var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    var scene = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(42, w/h, .1, 100); cam.position.set(0,.2,8.2); cam.lookAt(0,0,0);
+    var geo = new THREE.PlaneGeometry(9.5, 6.4, seg, Math.round(seg*.66));
+    var base = geo.attributes.position.array.slice();
+    var mat = new THREE.MeshPhongMaterial({ map:null, shininess:70, specular:0x886622, side:THREE.DoubleSide });
+    var mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -.16; scene.add(mesh);
+    scene.add(new THREE.AmbientLight(0xffe9c4, .55));
+    var key = new THREE.DirectionalLight(0xfff2d0, 1.05); key.position.set(3,4,5); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xc9a227, .5); rim.position.set(-4,-1,3); scene.add(rim);
+    var pts = null;
+    function addSparkle(n){
+      var pg = new THREE.BufferGeometry(); var arr = new Float32Array(n*3);
+      for(var i=0;i<n;i++){ arr[i*3]=(Math.random()-.5)*10; arr[i*3+1]=(Math.random()-.5)*6.4; arr[i*3+2]=Math.random()*1.6-.4; }
+      pg.setAttribute("position", new THREE.BufferAttribute(arr,3));
+      pts = new THREE.Points(pg, new THREE.PointsMaterial({color:0xe8cf7a, size:.05, transparent:true, opacity:.85}));
+      scene.add(pts);
+    }
+    function resize(){ var W = canvas.clientWidth||w, H = canvas.clientHeight||h; renderer.setSize(W,H,false); cam.aspect=W/H; cam.updateProjectionMatrix(); }
+    resize(); window.addEventListener("resize", resize);
+    var t0 = Math.random()*100;
+    function frame(now){
+      requestAnimationFrame(frame);
+      if (!canvas.isConnected) return;
+      var t = now*.001 + t0;
+      var pos = geo.attributes.position;
+      for(var i=0;i<pos.count;i++){
+        var ox = base[i*3], oy = base[i*3+1];
+        pos.setZ(i, Math.sin(ox*.85 + t*1.15)*.34 + Math.cos(oy*1.25 + t*.85)*.24 + Math.sin((ox+oy)*.5 + t*.5)*.12);
+      }
+      pos.needsUpdate = true; geo.computeVertexNormals();
+      mesh.rotation.y = Math.sin(t*.22)*.10;
+      if (pts) pts.rotation.z = t*.02;
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(frame);
+    return {
+      setTexture: function(canvasTex, repeat){
+        var tx = new THREE.CanvasTexture(canvasTex);
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(repeat, repeat);
+        mat.map = tx; mat.needsUpdate = true;
+      },
+      addSparkle: addSparkle
+    };
+  }
+
+  var hasGL = (function(){ try { return !!window.WebGLRenderingContext && !!document.createElement("canvas").getContext("webgl"); } catch(e){ return false; } })();
+  if (window.THREE && hasGL) {
+    try {
+      var hero = makeCloth(document.getElementById("heroCloth"), 1200, 700, 46);
+      hero.setTexture(texBrocade("#4a2c10","#c9a227"), 3);
+      hero.addSparkle(130);
+    } catch(e){ /* hero gradient background remains */ }
+
+    /* ---------- fabric library ---------- */
+    var FABRICS = [
+      { name:"Royal Brocade", note:"Rich woven gold work — the sherwani and wedding fabric.", make:function(){ return texBrocade("#571f24","#e8cf7a"); } },
+      { name:"Deep Velvet", note:"Soft, light-catching depth — jackets, sherwanis, festive wear.", make:function(){ return texVelvet("#4a1420"); } },
+      { name:"Wool Checks", note:"Classic suiting checks — blazers and winter suits.", make:function(){ return texChecks("#2e3a4a","#c9a227"); } },
+      { name:"Pinstripe Suiting", note:"Sharp pinstripes — boardroom suits and formal trousers.", make:function(){ return texStripes("#23272e","#d8d8d8"); } },
+      { name:"Pure Linen", note:"Breezy and natural — summer shirts, kurtas and jackets.", make:function(){ return texPlain("#d9c9a3"); } },
+      { name:"Silk Sheen", note:"Smooth festive shine — kurtas, Nehru jackets, ethnic sets.", make:function(){ return texVelvet("#7a4a12"); } }
+    ];
+    try {
+      var fab = makeCloth(document.getElementById("fabCanvas"), 1000, 340, 40);
+      var btns = document.getElementById("fabBtns");
+      FABRICS.forEach(function(f, i){
+        var b = document.createElement("button");
+        b.className = "fabBtn" + (i===0 ? " on" : ""); b.textContent = f.name;
+        b.onclick = function(){
+          btns.querySelectorAll(".fabBtn").forEach(function(x){ x.classList.remove("on"); });
+          b.classList.add("on");
+          fab.setTexture(f.make(), 2.2);
+          document.getElementById("fabName").textContent = f.name.toUpperCase();
+          document.getElementById("fabNote").textContent = f.note;
+        };
+        btns.appendChild(b);
+      });
+      fab.setTexture(FABRICS[0].make(), 2.2);
+      document.getElementById("fabName").textContent = FABRICS[0].name.toUpperCase();
+      document.getElementById("fabNote").textContent = FABRICS[0].note;
+    } catch(e){ document.getElementById("fabName").textContent = "WOOL • LINEN • VELVET • BROCADE • COTTON • SILK"; }
+  } else {
+    document.getElementById("fabName").textContent = "WOOL • LINEN • VELVET • BROCADE • COTTON • SILK";
+    document.getElementById("fabNote").textContent = "Visit the shop to feel every fabric by hand.";
+  }
+
+  /* ---------- 3D tilt cards + shine ---------- */
+  document.querySelectorAll(".tilt").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+      card.style.transform = "rotateY(" + ((px-.5)*14) + "deg) rotateX(" + ((.5-py)*12) + "deg) translateY(-4px)";
+      card.style.setProperty("--mx", (px*100)+"%"); card.style.setProperty("--my", (py*100)+"%");
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+
+  /* ---------- reveal on scroll + hero parallax ---------- */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, {threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  var heroIn = document.getElementById("heroIn");
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    if (y < window.innerHeight) heroIn.style.transform = "translateY(" + (y*.22) + "px)";
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
