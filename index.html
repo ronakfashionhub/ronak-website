@@ -97,6 +97,21 @@
 
   .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
+
+  /* ---------- TRUST STRIP (hero) ---------- */
+  .trust{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .trust span{border:1px solid rgba(232,207,122,.55);color:#f0e3c2;background:rgba(255,255,255,.05);padding:8px 16px;border-radius:999px;font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;backdrop-filter:blur(3px)}
+
+  /* ---------- REVIEWS ---------- */
+  .revStars{text-align:center;font-size:30px;color:var(--gold);letter-spacing:8px;margin-bottom:6px}
+  .revLead{text-align:center;color:var(--mut);font-size:16.5px;line-height:1.6;max-width:640px;margin:0 auto 28px}
+  .revGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px}
+  .revCard{background:var(--paper);border:1px dashed #cbb26a;border-radius:14px;padding:26px 20px;text-align:center;box-shadow:0 4px 14px rgba(90,58,26,.08)}
+  .revCard .ic{font-size:36px}
+  .revCard h3{margin:10px 0 8px;color:var(--brown);font-size:17px;letter-spacing:1px}
+  .revCard p{color:var(--mut);font-size:14.5px;line-height:1.55}
+  .revBtns{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn.darkbtn{background:linear-gradient(120deg,var(--brown),var(--brown2));color:#f0e3c2;border-color:var(--brown)}
 </style>
 </head>
 <body>
@@ -110,6 +125,11 @@
     <h1>RONAK<br><span class="g">FASHION HUB</span></h1>
     <div class="cats">Suiting &nbsp;•&nbsp; Shirting &nbsp;•&nbsp; Ethnicwear &nbsp;•&nbsp; Tailoring</div>
     <p class="tagline">Cloth that carries weight. Stitching that fits only you.</p>
+    <div class="trust">
+      <span>✦ A Family Tailor in Dakor</span>
+      <span>✦ Measurements Saved Forever</span>
+      <span>✦ Delivery On The Promised Date</span>
+    </div>
     <div class="ctaRow">
       <a class="btn gold" href="tel:+919376233650">📞 Call the Shop</a>
       <a class="btn wa" href="https://wa.me/919376233650?text=Hello%20Ronak%20Fashion%20Hub%2C%20I%20want%20to%20enquire." target="_blank" rel="noopener">💬 WhatsApp Us</a>
@@ -118,6 +138,18 @@
   </div>
   <div class="scrollHint">SCROLL ↓</div>
 </header>
+
+<!-- ================= SHOP BY CATEGORY ================= -->
+<section class="wrap">
+  <div class="kicker rv">Everything Under One Roof</div>
+  <h2 class="rv">SHOP BY CATEGORY</h2><div class="rule rv"></div>
+  <div class="grid">
+    <div class="tilt dark rv"><div class="ic">🤵</div><h3>Suiting</h3><p>Suits, blazers, jackets, Jodhpuri bandhgalas, waistcoats and trousers — stitched to your measurements.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Suiting." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">👔</div><h3>Shirting</h3><p>Formal and casual shirts in cotton, linen and blends — your collar, your cuff, your fit.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Shirting." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt dark rv"><div class="ic">👑</div><h3>Ethnicwear</h3><p>Sherwanis, kurta-pajama, kurta-jacket sets, Nehru jackets, Indo-Western and pathani styles.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Ethnicwear." target="_blank" rel="noopener">Enquire →</a></div>
+    <div class="tilt rv"><div class="ic">🧵</div><h3>Fabrics &amp; Stitching</h3><p>Premium fabrics by the metre — or bring your own cloth and we stitch it with the same care.</p><a class="go" href="https://wa.me/919376233650?text=Hello%2C%20I%20want%20to%20enquire%20about%20Fabrics%20%2F%20Stitching." target="_blank" rel="noopener">Enquire →</a></div>
+  </div>
+</section>
 
 <!-- ================= OCCASIONS ================= -->
 <section class="wrap">
@@ -184,6 +216,23 @@
       <li><b>Delivery on the promised date</b> — wedding dates don't move, and neither do we.</li>
       <li><b>A family shop in Dakor</b> — walk in, sit down, and decide over a conversation, not a cart.</li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="wrap">
+  <div class="kicker rv">Word Of Mouth</div>
+  <h2 class="rv">LOVED BY OUR CUSTOMERS</h2><div class="rule rv"></div>
+  <div class="revStars rv">★ ★ ★ ★ ★</div>
+  <p class="revLead rv">Every suit, sherwani and shirt that leaves our shop carries our name. Our customers say it best — read their real words on Google, or add yours.</p>
+  <div class="revGrid">
+    <div class="revCard rv"><div class="ic">⭐</div><h3>REAL GOOGLE REVIEWS</h3><p>Honest ratings from real customers — nothing made up, nothing paid for. See what Dakor says about us.</p></div>
+    <div class="revCard rv"><div class="ic">📸</div><h3>CUSTOMER PHOTOS</h3><p>Wore a Ronak outfit at a wedding or festival? Send us your photo on WhatsApp and we will feature it here with your name.</p></div>
+    <div class="revCard rv"><div class="ic">✍️</div><h3>YOUR REVIEW MATTERS</h3><p>Happy with your fit? A one-line Google review helps the next groom, officer and father find us.</p></div>
+  </div>
+  <div class="revBtns rv">
+    <a class="btn darkbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Ronak+Fashion+Hub+Ganesh+Cinema+Road+Dakor+388225" target="_blank" rel="noopener">⭐ Review Us On Google</a>
+    <a class="btn wa" href="https://wa.me/919376233650?text=Hello%20Ronak%20Fashion%20Hub%2C%20here%20is%20my%20review%20%2F%20my%20outfit%20photo." target="_blank" rel="noopener">💬 Send Photo / Review</a>
   </div>
 </section>
 
